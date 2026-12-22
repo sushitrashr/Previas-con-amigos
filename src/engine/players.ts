@@ -19,14 +19,14 @@ export interface PlayersState {
 export const MAX_PLAYERS = 20;
 
 const PLAYER_ACCENTS = [
-  '#E50914',
-  '#F59E0B',
-  '#10B981',
-  '#3B82F6',
-  '#EC4899',
-  '#8B5CF6',
-  '#06B6D4',
-  '#F97316',
+  '#059669',
+  '#2563EB',
+  '#D97706',
+  '#7C3AED',
+  '#DB2777',
+  '#0891B2',
+  '#EA580C',
+  '#DC2626',
 ] as const;
 
 const STORAGE_KEY = 'card-party-hub:players:v1';

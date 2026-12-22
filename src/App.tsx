@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Bus,
   ChevronRight,
-  Clock,
   Crown,
   Play,
   QrCode,
@@ -81,10 +80,13 @@ export function App() {
         />
       ) : (
         <div className="flex min-h-[100dvh] w-full flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">
-          {/* Hub Top Bar */}
-          <header className="safe-top mx-auto flex w-full max-w-md items-center justify-between px-4 pb-2">
+          {/* Responsive Hub Top Bar */}
+          <header className="safe-top mx-auto flex w-full max-w-5xl items-center justify-between px-4 md:px-6 pb-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E50914] text-white shadow-[0_6px_20px_rgba(229,9,20,0.4)]">
+              <div
+                style={{ boxShadow: 'var(--accent-shadow)' }}
+                className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-contrast)]"
+              >
                 <Crown className="h-5 w-5" />
               </div>
               <div>
@@ -92,7 +94,7 @@ export function App() {
                   Card Party Hub
                 </p>
                 <p className="text-[11px] font-semibold text-[var(--text-secondary)]">
-                  Juegos de cartas para previas
+                  Previas con amigos · 3 juegos clásicos
                 </p>
               </div>
             </div>
@@ -106,7 +108,7 @@ export function App() {
                 aria-label="Configurar jugadores"
                 className="flex h-10 items-center gap-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-3 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-95 transition cursor-pointer shadow-[var(--btn-shadow)]"
               >
-                <Users className="h-4 w-4 text-[#E50914]" />
+                <Users className="h-4 w-4 text-[var(--accent)]" />
                 <span>{players.state.players.length}</span>
               </button>
 
@@ -121,36 +123,65 @@ export function App() {
             </div>
           </header>
 
-          {/* Hub Content */}
-          <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pb-3">
-            {/* Compact Hero */}
+          {/* Responsive Hub Content */}
+          <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 md:px-6 pb-3 md:pb-8">
+            {/* Compact Responsive Hero */}
             <section
               style={{
                 backgroundImage:
                   'linear-gradient(to bottom right, var(--bg-hero-from), var(--bg-hero-via), var(--bg-hero-to))',
               }}
-              className="mt-0.5 rounded-2xl border border-[var(--border-subtle)] px-4 py-3 relative overflow-hidden shadow-[var(--surface-shadow)]"
+              className="mt-0.5 rounded-3xl border border-[var(--border-subtle)] px-4 py-3.5 md:px-7 md:py-6 relative overflow-hidden shadow-[var(--surface-shadow)]"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-[#E50914]/15 blur-3xl"
+                className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 md:h-48 md:w-48 rounded-full bg-[#10B981]/20 blur-3xl"
               />
-              <div className="relative">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-soft-text)]">
-                  <Sparkles className="h-3 w-3" />
-                  Baraja de 52 cartas · Sin descargas
-                </span>
-                <h1 className="mt-1.5 text-xl font-black tracking-tight text-[var(--text-primary)] leading-tight">
-                  Elige el juego y que arranque la mesa
-                </h1>
-                <p className="mt-0.5 text-xs leading-snug text-[var(--text-secondary)]">
-                  Una mano, modo claro/oscuro y cero apps instaladas.
-                </p>
+              <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div className="max-w-xl">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-soft-text)]">
+                    <Sparkles className="h-3 w-3" />
+                    Baraja de 52 cartas · Sin descargas
+                  </span>
+                  <h1 className="mt-1.5 text-xl md:text-3xl font-black tracking-tight text-[var(--text-primary)] leading-tight">
+                    Elige el juego y que arranque la mesa
+                  </h1>
+                  <p className="mt-1 text-xs md:text-sm leading-snug text-[var(--text-secondary)]">
+                    Adaptado a cualquier pantalla. Agrega tus amigos una sola vez para turnos
+                    automáticos y manos secretas.
+                  </p>
+                </div>
+
+                {/* Desktop Hero Quick Actions */}
+                <div className="hidden md:flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setPlayersOpen(true)}
+                    className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98] transition cursor-pointer shadow-[var(--btn-shadow)]"
+                  >
+                    <Users className="h-4 w-4 text-[var(--accent)]" />
+                    <span>
+                      Jugadores
+                      {players.state.players.length > 0
+                        ? ` (${players.state.players.length})`
+                        : ''}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShareOpen(true)}
+                    style={{ boxShadow: 'var(--accent-shadow)' }}
+                    className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 text-xs font-black text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition cursor-pointer"
+                  >
+                    <QrCode className="h-4 w-4" />
+                    <span>Invitar con QR</span>
+                  </button>
+                </div>
               </div>
             </section>
 
-            {/* Game Selector List */}
-            <section className="mt-3 flex flex-col gap-2.5" aria-label="Selector de juegos">
+            {/* Responsive Game Selector Grid (1 col mobile, 3 cols tablet/desktop) */}
+            <section className="mt-3.5 md:mt-6 flex flex-col gap-2.5" aria-label="Selector de juegos">
               <div className="flex items-center justify-between px-0.5">
                 <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
                   Juegos disponibles ({GAME_REGISTRY.length})
@@ -159,7 +190,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setPlayersOpen(true)}
-                    className="text-xs font-bold text-[#E50914] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[var(--accent)] hover:underline cursor-pointer"
                   >
                     {players.state.players.length}{' '}
                     {players.state.players.length === 1 ? 'jugador listo' : 'jugadores listos'}
@@ -167,83 +198,62 @@ export function App() {
                 )}
               </div>
 
-              {GAME_REGISTRY.map((game) => {
-                const isReady = game.status === 'ready';
-                return (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4">
+                {GAME_REGISTRY.map((game) => (
                   <button
                     key={game.id}
                     type="button"
                     onClick={() => openGame(game.id)}
-                    className={`group relative w-full rounded-2xl border p-3.5 text-left transition active:scale-[0.985] cursor-pointer shadow-[var(--surface-shadow)] ${
-                      isReady
-                        ? 'bg-[var(--bg-surface)] border-[#E50914]/55 hover:border-[#E50914]'
-                        : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
-                    }`}
+                    className="group relative flex flex-col justify-between w-full rounded-2xl md:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 md:p-5 text-left transition hover:border-[var(--accent)] active:scale-[0.985] cursor-pointer shadow-[var(--surface-shadow)]"
                   >
-                    <div className="flex items-start gap-3">
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${
-                          isReady
-                            ? 'bg-[#E50914] border-[#FF4D57]/40 text-white shadow-[0_6px_18px_rgba(229,9,20,0.35)]'
-                            : 'bg-[var(--bg-subtle)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
-                        }`}
-                      >
+                    <div className="flex items-start md:flex-col gap-3">
+                      <div className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[0_6px_16px_rgba(5,150,105,0.28)]">
                         <GameBadgeIcon gameId={game.id} />
                       </div>
 
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-0 flex-1 w-full">
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="truncate text-base font-black tracking-tight text-[var(--text-primary)]">
+                          <h3 className="truncate text-base md:text-lg font-black tracking-tight text-[var(--text-primary)]">
                             {game.name}
                           </h3>
-                          <span
-                            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide ${
-                              isReady
-                                ? 'bg-[var(--accent-soft-bg)] text-[var(--accent-soft-text)] border border-[var(--accent-soft-border)]'
-                                : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]'
-                            }`}
-                          >
-                            {!isReady && <Clock className="h-3 w-3" />}
+                          <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[var(--accent-soft-text)]">
                             {game.accentTag}
                           </span>
                         </div>
 
-                        <p className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--text-secondary)]">
+                        <p className="mt-1 line-clamp-2 md:line-clamp-3 text-xs md:text-sm leading-snug text-[var(--text-secondary)]">
                           {game.description}
                         </p>
 
-                        <div className="mt-2 flex items-center justify-between">
+                        <div className="mt-2.5 md:mt-4 flex items-center justify-between border-t border-transparent md:border-[var(--border-subtle)] md:pt-3">
                           <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--text-muted)]">
                             <span>{game.playersLabel}</span>
                             <span>•</span>
                             <span>{game.durationLabel}</span>
                           </div>
-                          <span
-                            className={`inline-flex items-center gap-0.5 text-xs font-extrabold transition-transform group-hover:translate-x-0.5 ${
-                              isReady ? 'text-[#E50914]' : 'text-[var(--text-secondary)]'
-                            }`}
-                          >
-                            {isReady ? 'Entrar' : 'Ver avance'}
+                          <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-[var(--accent)] transition-transform group-hover:translate-x-0.5">
+                            Jugar
                             <ChevronRight className="h-4 w-4" />
                           </span>
                         </div>
                       </div>
                     </div>
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </section>
 
-            {/* Bottom-Third Thumb Zone on the Hub */}
-            <section className="mt-auto safe-bottom pt-3">
+            {/* Bottom-Third Mobile Thumb Dock (hidden on desktop since hero & cards handle it cleanly) */}
+            <section className="mt-auto safe-bottom pt-3 md:hidden">
               <div className="flex flex-col gap-2">
                 <button
                   type="button"
                   onClick={() => openGame('kings-cup')}
-                  className="flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#E50914] px-6 text-base font-black tracking-tight text-white shadow-[0_10px_28px_rgba(229,9,20,0.4)] hover:bg-[#FF1A25] active:scale-[0.98] transition cursor-pointer"
+                  style={{ boxShadow: 'var(--accent-shadow)' }}
+                  className="flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[var(--accent)] px-6 text-base font-black tracking-tight text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition cursor-pointer"
                 >
                   <Play className="h-5 w-5 fill-current" />
-                  <span>Jugar King&apos;s Cup</span>
+                  <span>Partida rápida · King&apos;s Cup</span>
                 </button>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -252,7 +262,7 @@ export function App() {
                     onClick={() => setPlayersOpen(true)}
                     className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98] transition cursor-pointer shadow-[var(--btn-shadow)]"
                   >
-                    <Users className="h-4 w-4 text-[#E50914]" />
+                    <Users className="h-4 w-4 text-[var(--accent)]" />
                     <span>
                       Jugadores
                       {players.state.players.length > 0
@@ -266,7 +276,7 @@ export function App() {
                     onClick={() => setShareOpen(true)}
                     className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98] transition cursor-pointer shadow-[var(--btn-shadow)]"
                   >
-                    <QrCode className="h-4 w-4 text-[#E50914]" />
+                    <QrCode className="h-4 w-4 text-[var(--accent)]" />
                     <span>Invitar con QR</span>
                   </button>
                 </div>
@@ -276,7 +286,6 @@ export function App() {
         </div>
       )}
 
-      {/* Shared Modals across Hub & Games */}
       <ShareQRModal isOpen={shareOpen} onClose={() => setShareOpen(false)} />
       <PlayersModal
         isOpen={playersOpen}

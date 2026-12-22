@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0D0D0F"/>
-  <rect x="28" y="28" width="456" height="456" rx="88" fill="#16161A" stroke="#E50914" stroke-width="10" stroke-opacity="0.45"/>
+  <rect width="512" height="512" rx="112" fill="#0E2920"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="#133529" stroke="#34D399" stroke-width="10" stroke-opacity="0.55"/>
   <!-- Back angled card -->
-  <g transform="translate(256 264) rotate(-14) translate(-92 -128)">
-    <rect width="184" height="256" rx="22" fill="#1F1F26" stroke="#E50914" stroke-width="6" stroke-opacity="0.65"/>
-    <rect x="16" y="16" width="152" height="224" rx="12" fill="none" stroke="#E50914" stroke-width="3" stroke-dasharray="6 6" stroke-opacity="0.45"/>
+  <g transform="translate(246 266) rotate(-14) translate(-92 -128)">
+    <rect width="184" height="256" rx="22" fill="#0B1F18" stroke="#34D399" stroke-width="6" stroke-opacity="0.7"/>
+    <rect x="16" y="16" width="152" height="224" rx="12" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="6 6" stroke-opacity="0.45"/>
   </g>
   <!-- Front card -->
   <g transform="translate(274 260) rotate(8) translate(-96 -132)">
     <rect width="192" height="264" rx="24" fill="#FAF9F6"/>
-    <!-- Top-left A -->
-    <text x="24" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900" fill="#E50914">A</text>
-    <!-- Center diamond/heart crimson suit -->
-    <path d="M96 86 C96 86 146 130 146 164 C146 186 128 202 108 202 C99 202 96 195 96 195 C96 195 93 202 84 202 C64 202 46 186 46 164 C46 130 96 86 96 86 Z" fill="#E50914" transform="rotate(180 96 144)"/>
+    <text x="24" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900" fill="#059669">A</text>
+    <!-- Emerald spade -->
+    <path d="M96 90 C76 122 46 146 46 174 C46 194 62 208 80 208 C90 208 94 202 96 198 C98 202 102 208 112 208 C130 208 146 194 146 174 C146 146 116 122 96 90 Z" fill="#059669"/>
+    <path d="M96 192 L82 222 L110 222 Z" fill="#059669"/>
   </g>
   <!-- Crown accent at top -->
-  <path d="M186 106 L212 146 L256 112 L300 146 L326 106 L312 164 L200 164 Z" fill="#E50914"/>
+  <path d="M186 106 L212 146 L256 112 L300 146 L326 106 L312 164 L200 164 Z" fill="#34D399"/>
 </svg>

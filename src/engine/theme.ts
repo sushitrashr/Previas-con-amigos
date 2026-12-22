@@ -1,25 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type Theme = 'dark' | 'light';
+export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'card-party-hub:theme:v1';
+const STORAGE_KEY = 'card-party-hub:theme:v2';
 
 const THEME_COLORS: Record<Theme, string> = {
-  dark: '#0D0D0F',
-  light: '#F3F4F7',
+  light: '#F3F6F4',
+  dark: '#0B0F0E',
 };
 
 export function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') {
+    if (saved === 'dark' || saved === 'light') {
       return saved;
     }
   } catch {
     // Ignore storage access failures
   }
-  return 'dark';
+  return 'light';
 }
 
 export function applyThemeToDocument(theme: Theme): void {
@@ -48,11 +48,7 @@ export function useTheme() {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
-
-  const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
+    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
   return {
@@ -60,6 +56,5 @@ export function useTheme() {
     isLight: theme === 'light',
     isDark: theme === 'dark',
     toggleTheme,
-    setTheme,
   } as const;
 }

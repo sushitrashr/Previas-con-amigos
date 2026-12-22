@@ -77,7 +77,6 @@ export function RulesSheet({
       >
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--handle-color)] sm:hidden" />
 
-        {/* Header */}
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2
@@ -100,7 +99,6 @@ export function RulesSheet({
           </button>
         </div>
 
-        {/* Tabs */}
         <div
           role="tablist"
           aria-label="Secciones de King's Cup"
@@ -113,7 +111,7 @@ export function RulesSheet({
             onClick={() => setTab('rules')}
             className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               tab === 'rules'
-                ? 'bg-[#E50914] text-white shadow-sm'
+                ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -128,7 +126,7 @@ export function RulesSheet({
             onClick={() => setTab('active')}
             className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               tab === 'active'
-                ? 'bg-[#E50914] text-white shadow-sm'
+                ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -143,7 +141,7 @@ export function RulesSheet({
             onClick={() => setTab('history')}
             className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               tab === 'history'
-                ? 'bg-[#E50914] text-white shadow-sm'
+                ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -152,7 +150,6 @@ export function RulesSheet({
           </button>
         </div>
 
-        {/* Scrollable body */}
         <div className="mt-4 flex-1 overflow-y-auto pr-1">
           {tab === 'rules' && (
             <ul className="space-y-2 pb-2">
@@ -173,7 +170,7 @@ export function RulesSheet({
                         rank === 'K'
                           ? 'bg-[var(--gold-bg)] text-[var(--gold-text)] border border-[var(--gold-border)]'
                           : isCurrent
-                            ? 'bg-[#E50914] text-white'
+                            ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
                             : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
                       }`}
                     >
@@ -221,12 +218,12 @@ export function RulesSheet({
                   onChange={(event) => setRuleInput(event.target.value)}
                   placeholder='Nueva regla de J (ej. "No decir sí")'
                   maxLength={90}
-                  className="min-h-[48px] flex-1 rounded-2xl bg-[var(--bg-inset)] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#E50914] focus:outline-none"
+                  className="min-h-[48px] flex-1 rounded-2xl bg-[var(--bg-inset)] border border-[var(--border-strong)] px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
                 <button
                   type="submit"
                   aria-label="Agregar regla personalizada"
-                  className="flex min-h-[48px] min-w-[50px] items-center justify-center rounded-2xl bg-[#E50914] text-white hover:bg-[#FF1A25] active:scale-95 transition cursor-pointer"
+                  className="flex min-h-[48px] min-w-[50px] items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-95 transition cursor-pointer"
                 >
                   <Plus className="h-5 w-5" />
                 </button>
@@ -250,7 +247,7 @@ export function RulesSheet({
                       className="flex items-start justify-between gap-3 rounded-2xl bg-[var(--bg-inset)] border border-[var(--border-subtle)] p-3.5"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#E50914]">
+                        <p className="text-xs font-bold text-[var(--accent)]">
                           Regla #{idx + 1}
                           {item.author ? ` · por ${item.author}` : ''}
                         </p>
@@ -262,7 +259,7 @@ export function RulesSheet({
                         type="button"
                         onClick={() => onRemoveCustomRule(item.id)}
                         aria-label="Eliminar regla"
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--accent-soft-bg)] hover:text-[#E50914] transition cursor-pointer"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--danger-soft-bg)] hover:text-[var(--danger)] transition cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -298,7 +295,7 @@ export function RulesSheet({
                       >
                         <span
                           className={`flex h-9 w-9 shrink-0 items-center justify-center gap-0.5 rounded-xl bg-[#FAF9F6] border border-black/10 text-xs font-black ${
-                            isRed ? 'text-[#E50914]' : 'text-[#121216]'
+                            isRed ? 'text-[#DC2626]' : 'text-[#121216]'
                           }`}
                         >
                           <span>{card.rank}</span>

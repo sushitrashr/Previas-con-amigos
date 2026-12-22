@@ -118,11 +118,7 @@ export function KingsCupGame({
   }, [deckState, kingsDrawn, players]);
 
   const handleDrawNext = useCallback(() => {
-    if (isAnimating) return;
-
-    if (remainingCount === 0) {
-      return;
-    }
+    if (isAnimating || remainingCount === 0) return;
 
     clearTimers();
     setIsAnimating(true);
@@ -183,8 +179,8 @@ export function KingsCupGame({
 
   return (
     <div className="flex min-h-[100dvh] w-full flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">
-      {/* Top Bar */}
-      <header className="safe-top sticky top-0 z-20 mx-auto flex w-full max-w-md items-center justify-between gap-2 bg-[var(--bg-header)] px-4 pb-2.5 backdrop-blur-md">
+      {/* Responsive Top Bar */}
+      <header className="safe-top sticky top-0 z-20 mx-auto flex w-full max-w-5xl items-center justify-between gap-2 bg-[var(--bg-header)] px-4 md:px-6 pb-2.5 backdrop-blur-md">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
@@ -214,7 +210,7 @@ export function KingsCupGame({
             aria-label="Gestionar jugadores"
             className="relative flex h-10 items-center gap-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-2.5 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-95 transition cursor-pointer shadow-[var(--btn-shadow)]"
           >
-            <Users className="h-4 w-4 text-[#E50914]" />
+            <Users className="h-4 w-4 text-[var(--accent)]" />
             <span>{players.state.players.length}</span>
           </button>
 
@@ -226,7 +222,7 @@ export function KingsCupGame({
           >
             <BookOpen className="h-4 w-4" />
             {customRules.length > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E50914] px-1 text-[10px] font-black text-white">
+              <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-black text-[var(--accent-contrast)]">
                 {customRules.length}
               </span>
             )}
@@ -243,142 +239,206 @@ export function KingsCupGame({
         </div>
       </header>
 
-      {/* Main Play Area */}
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pb-3">
-        {/* Kings Cup Tracker & Turn Strip */}
-        <section className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5 shadow-[var(--surface-shadow)]">
-            {/* 4 Kings Crown Counter */}
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                Copa
-              </span>
-              <div className="flex items-center gap-1" aria-label={`${kingsDrawn} de 4 reyes`}>
-                {[1, 2, 3, 4].map((slot) => {
-                  const filled = kingsDrawn >= slot;
-                  const isFinal = slot === 4 && filled;
-                  return (
-                    <span
-                      key={slot}
-                      className={`flex h-6 w-6 items-center justify-center rounded-lg border transition-all duration-300 ${
-                        isFinal
-                          ? 'bg-[#E50914] border-[#F5B731] text-white scale-110 shadow-[0_0_12px_rgba(229,9,20,0.65)]'
-                          : filled
-                            ? 'bg-[var(--gold-bg)] border-[var(--gold-border)] text-[var(--gold-text)]'
-                            : 'bg-[var(--bg-inset)] border-[var(--border-subtle)] text-[var(--crown-empty)]'
-                      }`}
-                    >
-                      <Crown className="h-3.5 w-3.5" />
-                    </span>
-                  );
-                })}
+      {/* Responsive Play Area: 1-col mobile / 2-col tablet & desktop */}
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 md:px-6 pb-3 md:py-4">
+        <div className="flex flex-1 flex-col md:grid md:grid-cols-12 md:gap-8 md:items-center">
+          {/* Status Strip (top on mobile, top of right column on desktop) */}
+          <div className="flex flex-col gap-2 md:hidden">
+            <div className="flex items-center justify-between gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5 shadow-[var(--surface-shadow)]">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                  Copa
+                </span>
+                <div className="flex items-center gap-1" aria-label={`${kingsDrawn} de 4 reyes`}>
+                  {[1, 2, 3, 4].map((slot) => {
+                    const filled = kingsDrawn >= slot;
+                    const isFinal = slot === 4 && filled;
+                    return (
+                      <span
+                        key={slot}
+                        className={`flex h-6 w-6 items-center justify-center rounded-lg border transition-all duration-300 ${
+                          isFinal
+                            ? 'bg-[var(--danger)] border-[#F5B731] text-white scale-110 shadow-[0_0_12px_rgba(220,38,38,0.65)]'
+                            : filled
+                              ? 'bg-[var(--gold-bg)] border-[var(--gold-border)] text-[var(--gold-text)]'
+                              : 'bg-[var(--bg-inset)] border-[var(--border-subtle)] text-[var(--crown-empty)]'
+                        }`}
+                      >
+                        <Crown className="h-3.5 w-3.5" />
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
+
+              {hasPlayers ? (
+                <button
+                  type="button"
+                  onClick={onOpenPlayers}
+                  className="flex items-center gap-1.5 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-subtle)] px-2.5 py-1 text-right active:scale-95 transition cursor-pointer min-w-0"
+                >
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{
+                      backgroundColor:
+                        (activePlayerForCard && isFlipped
+                          ? players.state.players.find((p) => p.name === activePlayerForCard)
+                              ?.accent
+                          : upcomingPlayer?.accent) ?? '#059669',
+                    }}
+                  />
+                  <span className="text-[10px] font-semibold text-[var(--text-secondary)]">
+                    {activePlayerForCard && isFlipped ? 'Sacó:' : 'Turno:'}
+                  </span>
+                  <span className="truncate max-w-[96px] text-xs font-extrabold text-[var(--text-primary)]">
+                    {activePlayerForCard && isFlipped ? activePlayerForCard : upcomingPlayer?.name}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenPlayers}
+                  className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:scale-95 transition cursor-pointer"
+                >
+                  + Turnos
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Left Column (Desktop) / Center Stage (Mobile): 3D Playing Card */}
+          <section className="flex flex-1 md:flex-initial md:col-span-5 flex-col items-center justify-center py-4 md:py-6">
+            <div className="relative flex flex-col items-center">
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute -inset-6 rounded-full blur-3xl transition-opacity duration-500 ${
+                  isFourthKingCurrent
+                    ? 'bg-[#DC2626]/30 opacity-100'
+                    : isFlipped
+                      ? 'bg-[#10B981]/20 opacity-90'
+                      : 'bg-[#10B981]/15 opacity-60'
+                }`}
+              />
+
+              <PlayingCard
+                card={currentCard}
+                isFlipped={isFlipped}
+                size="lg"
+                onClick={remainingCount > 0 ? handleDrawNext : undefined}
+                disabled={isAnimating || remainingCount === 0}
+                highlight={
+                  isFourthKingCurrent
+                    ? 'royal'
+                    : currentCard?.rank === 'K'
+                      ? 'crimson'
+                      : 'none'
+                }
+                showDeckStack={remainingCount > 0}
+                remainingCount={remainingCount}
+              />
+            </div>
+          </section>
+
+          {/* Right Column (Desktop) / Lower Section (Mobile): Status, Rule Card & Controls */}
+          <section className="md:col-span-7 flex flex-col gap-3 safe-bottom">
+            {/* Desktop Status Strip */}
+            <div className="hidden md:flex items-center justify-between gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3 shadow-[var(--surface-shadow)]">
+              <div className="flex items-center gap-2.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                  Copa del Rey
+                </span>
+                <div className="flex items-center gap-1.5" aria-label={`${kingsDrawn} de 4 reyes`}>
+                  {[1, 2, 3, 4].map((slot) => {
+                    const filled = kingsDrawn >= slot;
+                    const isFinal = slot === 4 && filled;
+                    return (
+                      <span
+                        key={slot}
+                        className={`flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-300 ${
+                          isFinal
+                            ? 'bg-[var(--danger)] border-[#F5B731] text-white scale-110 shadow-[0_0_12px_rgba(220,38,38,0.65)]'
+                            : filled
+                              ? 'bg-[var(--gold-bg)] border-[var(--gold-border)] text-[var(--gold-text)]'
+                              : 'bg-[var(--bg-inset)] border-[var(--border-subtle)] text-[var(--crown-empty)]'
+                        }`}
+                      >
+                        <Crown className="h-4 w-4" />
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {hasPlayers ? (
+                <button
+                  type="button"
+                  onClick={onOpenPlayers}
+                  className="flex items-center gap-2 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-subtle)] px-3 py-1.5 active:scale-95 transition cursor-pointer"
+                >
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{
+                      backgroundColor:
+                        (activePlayerForCard && isFlipped
+                          ? players.state.players.find((p) => p.name === activePlayerForCard)
+                              ?.accent
+                          : upcomingPlayer?.accent) ?? '#059669',
+                    }}
+                  />
+                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                    {activePlayerForCard && isFlipped ? 'Sacó:' : 'Turno:'}
+                  </span>
+                  <span className="text-xs font-extrabold text-[var(--text-primary)]">
+                    {activePlayerForCard && isFlipped ? activePlayerForCard : upcomingPlayer?.name}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenPlayers}
+                  className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  + Agregar jugadores
+                </button>
+              )}
             </div>
 
-            {/* Active Player or Quick Setup Pill */}
-            {hasPlayers ? (
-              <button
-                type="button"
-                onClick={onOpenPlayers}
-                className="flex items-center gap-1.5 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-subtle)] px-2.5 py-1 text-right active:scale-95 transition cursor-pointer min-w-0"
-              >
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{
-                    backgroundColor:
-                      (activePlayerForCard && isFlipped
-                        ? players.state.players.find((p) => p.name === activePlayerForCard)?.accent
-                        : upcomingPlayer?.accent) ?? '#E50914',
-                  }}
-                />
-                <span className="text-[10px] font-semibold text-[var(--text-secondary)]">
-                  {activePlayerForCard && isFlipped ? 'Sacó:' : 'Turno:'}
-                </span>
-                <span className="truncate max-w-[96px] text-xs font-extrabold text-[var(--text-primary)]">
-                  {activePlayerForCard && isFlipped ? activePlayerForCard : upcomingPlayer?.name}
-                </span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={onOpenPlayers}
-                className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:scale-95 transition cursor-pointer"
-              >
-                + Turnos
-              </button>
+            {/* Active Table Effects Chips */}
+            {(customRules.length > 0 || questionMasterName || kingsDrawn === 3) && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {kingsDrawn === 3 && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--danger-soft-bg)] border border-[var(--danger-soft-border)] px-2.5 py-1 text-[11px] font-bold text-[var(--danger-soft-text)]">
+                    <Flame className="h-3 w-3" />
+                    ¡Queda 1 solo Rey!
+                  </span>
+                )}
+
+                {questionMasterName && (
+                  <button
+                    type="button"
+                    onClick={() => openRulesTab('active')}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--gold-bg)] border border-[var(--gold-border)] px-2.5 py-1 text-[11px] font-bold text-[var(--gold-text)] cursor-pointer"
+                  >
+                    <Crown className="h-3 w-3" />
+                    Preguntas: {questionMasterName}
+                  </button>
+                )}
+
+                {customRules.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => openRulesTab('active')}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer"
+                  >
+                    <ScrollText className="h-3 w-3 text-[var(--accent)]" />
+                    {customRules.length}{' '}
+                    {customRules.length === 1 ? 'regla activa' : 'reglas activas'}
+                  </button>
+                )}
+              </div>
             )}
-          </div>
 
-          {/* Compact Active Table Effects Row (only when active) */}
-          {(customRules.length > 0 || questionMasterName || kingsDrawn === 3) && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              {kingsDrawn === 3 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent-soft-text)]">
-                  <Flame className="h-3 w-3" />
-                  ¡Queda 1 solo Rey!
-                </span>
-              )}
-
-              {questionMasterName && (
-                <button
-                  type="button"
-                  onClick={() => openRulesTab('active')}
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--gold-bg)] border border-[var(--gold-border)] px-2.5 py-1 text-[11px] font-bold text-[var(--gold-text)] cursor-pointer"
-                >
-                  <Crown className="h-3 w-3" />
-                  Preguntas: {questionMasterName}
-                </button>
-              )}
-
-              {customRules.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => openRulesTab('active')}
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-strong)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] hover:border-[#E50914]/50 cursor-pointer"
-                >
-                  <ScrollText className="h-3 w-3 text-[#E50914]" />
-                  {customRules.length} {customRules.length === 1 ? 'regla activa' : 'reglas activas'}
-                </button>
-              )}
-            </div>
-          )}
-        </section>
-
-        {/* Center Card Stage */}
-        <section className="flex flex-1 flex-col items-center justify-center py-4">
-          <div className="relative flex flex-col items-center">
-            {/* Soft ambient crimson glow behind card */}
-            <div
-              aria-hidden="true"
-              className={`pointer-events-none absolute -inset-6 rounded-full blur-3xl transition-opacity duration-500 ${
-                isFourthKingCurrent
-                  ? 'bg-[#E50914]/35 opacity-100'
-                  : isFlipped
-                    ? 'bg-[#E50914]/15 opacity-90'
-                    : 'bg-[#E50914]/10 opacity-60'
-              }`}
-            />
-
-            <PlayingCard
-              card={currentCard}
-              isFlipped={isFlipped}
-              size="lg"
-              onClick={remainingCount > 0 ? handleDrawNext : undefined}
-              disabled={isAnimating || remainingCount === 0}
-              highlight={
-                isFourthKingCurrent
-                  ? 'royal'
-                  : currentCard?.rank === 'K'
-                    ? 'crimson'
-                    : 'none'
-              }
-              showDeckStack={remainingCount > 0}
-              remainingCount={remainingCount}
-            />
-          </div>
-
-          {/* Rule Display Panel */}
-          <div className="mt-5 w-full">
+            {/* Rule Card */}
             {currentCard && activeRule && isFlipped ? (
               <div
                 key={currentCard.id}
@@ -390,9 +450,9 @@ export function KingsCupGame({
                       }
                     : undefined
                 }
-                className={`animate-fade-in-up rounded-3xl border p-4 shadow-[var(--surface-shadow)] transition-colors ${
+                className={`animate-fade-in-up rounded-3xl border p-4 md:p-5 shadow-[var(--surface-shadow)] transition-colors ${
                   isFourthKingCurrent
-                    ? 'border-[#E50914]'
+                    ? 'border-[var(--danger)]'
                     : currentCard.rank === 'K'
                       ? 'bg-[var(--bg-surface)] border-[var(--gold-border)]'
                       : 'bg-[var(--bg-surface)] border-[var(--border-subtle)]'
@@ -403,7 +463,7 @@ export function KingsCupGame({
                     <span
                       className={`inline-flex items-center rounded-lg px-2 py-0.5 text-xs font-black ${
                         isFourthKingCurrent
-                          ? 'bg-[#E50914] text-white'
+                          ? 'bg-[var(--danger)] text-white'
                           : currentCard.rank === 'K'
                             ? 'bg-[var(--gold-bg)] text-[var(--gold-text)]'
                             : 'bg-[var(--accent-soft-bg)] text-[var(--accent-soft-text)]'
@@ -411,7 +471,7 @@ export function KingsCupGame({
                     >
                       {currentCard.rank}
                     </span>
-                    <h2 className="truncate text-lg font-black tracking-tight text-[var(--text-primary)]">
+                    <h2 className="truncate text-lg md:text-xl font-black tracking-tight text-[var(--text-primary)]">
                       {kingDetails ? kingDetails.headline : activeRule.title}
                     </h2>
                   </div>
@@ -453,82 +513,80 @@ export function KingsCupGame({
                 )}
               </div>
             ) : (
-              <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 text-center shadow-[var(--surface-shadow)]">
-                <p className="text-sm font-extrabold text-[var(--text-primary)]">
+              <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 md:p-5 text-center md:text-left shadow-[var(--surface-shadow)]">
+                <p className="text-sm md:text-base font-extrabold text-[var(--text-primary)]">
                   {drawnCount === 0 ? 'Baraja mezclada y lista' : 'Volteando siguiente carta...'}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-1 text-xs md:text-sm leading-relaxed text-[var(--text-secondary)]">
                   {drawnCount === 0
-                    ? 'Coloquen un vaso vacío en el centro de la mesa. Toca el mazo o el botón rojo para sacar la primera carta.'
+                    ? 'Coloquen un vaso vacío en el centro de la mesa. Toca el mazo o el botón verde para sacar la primera carta.'
                     : 'Prepárate para la siguiente regla.'}
                 </p>
               </div>
             )}
-          </div>
-        </section>
 
-        {/* Bottom-Third One-Handed Ergonomic Thumb Zone */}
-        <section className="mt-auto safe-bottom pt-2">
-          <div className="flex flex-col gap-2.5">
-            {remainingCount > 0 ? (
-              <button
-                type="button"
-                onClick={handleDrawNext}
-                disabled={isAnimating}
-                className="flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#E50914] px-6 text-base font-black tracking-tight text-white shadow-[0_10px_28px_rgba(229,9,20,0.4)] hover:bg-[#FF1A25] active:scale-[0.98] disabled:opacity-70 transition cursor-pointer"
-              >
-                <span>
-                  {drawnCount === 0
-                    ? hasPlayers && upcomingPlayer
-                      ? `Sacar carta · ${upcomingPlayer.name}`
-                      : 'Sacar primera carta'
-                    : hasPlayers && upcomingPlayer
-                      ? `Siguiente carta · ${upcomingPlayer.name}`
-                      : 'Sacar siguiente carta'}
-                </span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleResetGame}
-                className="flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#E50914] px-6 text-base font-black tracking-tight text-white shadow-[0_10px_28px_rgba(229,9,20,0.4)] hover:bg-[#FF1A25] active:scale-[0.98] transition cursor-pointer"
-              >
-                <RotateCcw className="h-5 w-5" />
-                <span>Mezclar y jugar otra vez</span>
-              </button>
-            )}
+            {/* Primary & Secondary Ergonomic Controls */}
+            <div className="flex flex-col gap-2.5 pt-1">
+              {remainingCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={handleDrawNext}
+                  disabled={isAnimating}
+                  style={{ boxShadow: 'var(--accent-shadow)' }}
+                  className="flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[var(--accent)] px-6 text-base font-black tracking-tight text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:opacity-70 transition cursor-pointer"
+                >
+                  <span>
+                    {drawnCount === 0
+                      ? hasPlayers && upcomingPlayer
+                        ? `Sacar carta · ${upcomingPlayer.name}`
+                        : 'Sacar primera carta'
+                      : hasPlayers && upcomingPlayer
+                        ? `Siguiente carta · ${upcomingPlayer.name}`
+                        : 'Sacar siguiente carta'}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleResetGame}
+                  style={{ boxShadow: 'var(--accent-shadow)' }}
+                  className="flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[var(--accent)] px-6 text-base font-black tracking-tight text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition cursor-pointer"
+                >
+                  <RotateCcw className="h-5 w-5" />
+                  <span>Mezclar y jugar otra vez</span>
+                </button>
+              )}
 
-            {/* Secondary quick controls in bottom thumb reach */}
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => openRulesTab('rules')}
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98] transition cursor-pointer shadow-[var(--btn-shadow)]"
-              >
-                <BookOpen className="h-4 w-4 text-[var(--text-secondary)]" />
-                <span>Reglas A–K</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => openRulesTab('rules')}
+                  className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98] transition cursor-pointer shadow-[var(--btn-shadow)]"
+                >
+                  <BookOpen className="h-4 w-4 text-[var(--text-secondary)]" />
+                  <span>Reglas A–K</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (drawnCount === 0) {
-                    handleResetGame();
-                  } else {
-                    setConfirmRestartOpen(true);
-                  }
-                }}
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98] transition cursor-pointer shadow-[var(--btn-shadow)]"
-              >
-                <RotateCcw className="h-4 w-4 text-[var(--text-secondary)]" />
-                <span>{isFourthKingCurrent ? 'Nueva partida' : 'Reiniciar'}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (drawnCount === 0) {
+                      handleResetGame();
+                    } else {
+                      setConfirmRestartOpen(true);
+                    }
+                  }}
+                  className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98] transition cursor-pointer shadow-[var(--btn-shadow)]"
+                >
+                  <RotateCcw className="h-4 w-4 text-[var(--text-secondary)]" />
+                  <span>{isFourthKingCurrent ? 'Nueva partida' : 'Reiniciar'}</span>
+                </button>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
-      {/* Rules, Custom Rules & Card History Bottom Sheet */}
       <RulesSheet
         isOpen={rulesSheetOpen}
         initialTab={rulesSheetTab}
@@ -541,7 +599,6 @@ export function KingsCupGame({
         drawnCards={deckState.drawn}
       />
 
-      {/* Safe Restart Confirmation Modal */}
       {confirmRestartOpen && (
         <div
           role="dialog"
@@ -569,7 +626,7 @@ export function KingsCupGame({
               <button
                 type="button"
                 onClick={handleResetGame}
-                className="flex min-h-[52px] w-full items-center justify-center rounded-2xl bg-[#E50914] text-sm font-black text-white hover:bg-[#FF1A25] active:scale-[0.98] transition cursor-pointer"
+                className="flex min-h-[52px] w-full items-center justify-center rounded-2xl bg-[var(--accent)] text-sm font-black text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition cursor-pointer"
               >
                 Sí, mezclar nueva baraja
               </button>

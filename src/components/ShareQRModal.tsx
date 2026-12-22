@@ -61,7 +61,7 @@ export function ShareQRModal({ isOpen, onClose }: ShareQRModalProps) {
     try {
       await navigator.share({
         title: 'Card Party Hub',
-        text: '¡Súmate a jugar King’s Cup directo desde el navegador!',
+        text: '¡Súmate a jugar King’s Cup, Ride the Bus y Pyramid directo desde el navegador!',
         url: shareUrl,
       });
     } catch {
@@ -81,13 +81,11 @@ export function ShareQRModal({ isOpen, onClose }: ShareQRModalProps) {
         className="animate-sheet-up w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[var(--bg-surface)] border-t sm:border border-[var(--border-strong)] shadow-2xl px-5 pt-5 safe-bottom"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* Drag handle on mobile */}
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--handle-color)] sm:hidden" />
 
-        {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] text-[#E50914]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] text-[var(--accent)]">
               <QrCode className="h-5 w-5" />
             </div>
             <div>
@@ -113,14 +111,13 @@ export function ShareQRModal({ isOpen, onClose }: ShareQRModalProps) {
           </button>
         </div>
 
-        {/* High-contrast QR container */}
         <div className="mt-6 flex flex-col items-center">
-          <div className="rounded-3xl bg-white p-4 shadow-[0_0_36px_rgba(229,9,20,0.16)] border border-black/10 ring-4 ring-[#E50914]/20">
+          <div className="rounded-3xl bg-white p-4 shadow-[0_0_32px_rgba(5,150,105,0.16)] border border-black/10 ring-4 ring-[var(--accent-soft-border)]">
             <QRCodeSVG
-              value={shareUrl || 'https://card-party-hub.app'}
+              value={shareUrl || 'https://sushitrashr.github.io/Previas-con-amigos/'}
               size={208}
               bgColor="#FFFFFF"
-              fgColor="#0D0D0F"
+              fgColor="#0B1F18"
               level="M"
               includeMargin={false}
             />
@@ -131,16 +128,12 @@ export function ShareQRModal({ isOpen, onClose }: ShareQRModalProps) {
           </div>
         </div>
 
-        {/* Bottom thumb-friendly actions */}
         <div className="mt-5 flex flex-col gap-2.5">
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className={`flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl px-5 text-base font-bold transition active:scale-[0.98] cursor-pointer ${
-              copied
-                ? 'bg-emerald-600 text-white shadow-[0_8px_24px_rgba(16,185,129,0.35)]'
-                : 'bg-[#E50914] text-white hover:bg-[#FF1A25] shadow-[0_8px_24px_rgba(229,9,20,0.35)]'
-            }`}
+            style={{ boxShadow: 'var(--accent-shadow)' }}
+            className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-2xl px-5 text-base font-bold transition active:scale-[0.98] cursor-pointer bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
           >
             {copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
             <span>{copied ? '¡Enlace copiado!' : 'Copiar enlace'}</span>

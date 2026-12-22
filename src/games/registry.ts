@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import { KINGS_CUP_META, KingsCupGame } from './kings-cup';
-import { PYRAMID_META, PyramidPlaceholder } from './pyramid';
-import { RIDE_THE_BUS_META, RideTheBusPlaceholder } from './ride-the-bus';
+import { PYRAMID_META, PyramidGame } from './pyramid';
+import { RIDE_THE_BUS_META, RideTheBusGame } from './ride-the-bus';
 import type { GameDefinition, GameId, GameViewProps } from './types';
 
 export interface RegisteredGame extends GameDefinition {
@@ -9,8 +9,7 @@ export interface RegisteredGame extends GameDefinition {
 }
 
 /**
- * Modular game catalog. To launch Ride the Bus or Pyramid later, simply
- * swap the placeholder component and flip `status` to `'ready'`.
+ * Modular game catalog powered by the shared 52-card deck & player turn engine.
  */
 export const GAME_REGISTRY: readonly RegisteredGame[] = [
   {
@@ -19,11 +18,11 @@ export const GAME_REGISTRY: readonly RegisteredGame[] = [
   },
   {
     ...RIDE_THE_BUS_META,
-    Component: RideTheBusPlaceholder,
+    Component: RideTheBusGame,
   },
   {
     ...PYRAMID_META,
-    Component: PyramidPlaceholder,
+    Component: PyramidGame,
   },
 ] as const;
 

@@ -1,22 +1,25 @@
 import type { Card, Suit } from '../engine/deck';
 import { formatCardLabel } from '../engine/deck';
 
+export type PlayingCardSize = 'xs' | 'sm' | 'md' | 'lg';
+
 export interface PlayingCardProps {
   readonly card: Card | null;
   readonly isFlipped: boolean;
-  readonly size?: 'sm' | 'md' | 'lg';
+  readonly size?: PlayingCardSize;
   readonly onClick?: () => void;
   readonly disabled?: boolean;
-  readonly highlight?: 'none' | 'crimson' | 'royal';
+  readonly highlight?: 'none' | 'accent' | 'crimson' | 'royal';
   readonly showDeckStack?: boolean;
   readonly remainingCount?: number;
   readonly className?: string;
 }
 
-const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'w-[96px] sm:w-[110px]',
-  md: 'w-[148px] sm:w-[168px]',
-  lg: 'w-[204px] sm:w-[232px]',
+const SIZE_CLASSES: Record<PlayingCardSize, string> = {
+  xs: 'w-[54px] sm:w-[68px] md:w-[72px] lg:w-[82px]',
+  sm: 'w-[84px] sm:w-[104px] md:w-[116px]',
+  md: 'w-[144px] sm:w-[168px] md:w-[184px]',
+  lg: 'w-[196px] sm:w-[224px] md:w-[244px]',
 };
 
 /**
@@ -65,54 +68,73 @@ function CrownGlyph({ className = 'w-8 h-8' }: { readonly className?: string }) 
   );
 }
 
-function CardBackFace({ size }: { readonly size: 'sm' | 'md' | 'lg' }) {
-  const isSmall = size === 'sm';
+function CardBackFace({
+  size,
+  highlight,
+}: {
+  readonly size: PlayingCardSize;
+  readonly highlight: 'none' | 'accent' | 'crimson' | 'royal';
+}) {
+  const isCompact = size === 'xs' || size === 'sm';
+  const isXs = size === 'xs';
+
+  const ringClass =
+    highlight === 'accent'
+      ? 'ring-2 ring-[var(--accent)] shadow-[0_0_24px_rgba(16,185,129,0.45)]'
+      : 'shadow-[var(--card-shadow)]';
 
   return (
-    <div className="card-face rounded-2xl overflow-hidden bg-[#16161A] border border-white/15 shadow-[var(--card-shadow)] flex items-center justify-center p-2.5">
-      {/* Subtle geometric diamond pattern */}
+    <div
+      className={`card-face overflow-hidden bg-[#0E2920] border border-[#34D399]/30 ${ringClass} flex items-center justify-center ${
+        isXs ? 'rounded-xl p-1' : 'rounded-2xl p-2'
+      }`}
+    >
+      {/* Classic emerald casino diamond lattice */}
       <div
-        className="w-full h-full rounded-xl relative overflow-hidden border border-[#E50914]/60 flex items-center justify-center"
+        className={`w-full h-full relative overflow-hidden border border-[#34D399]/55 flex items-center justify-center ${
+          isXs ? 'rounded-lg' : 'rounded-xl'
+        }`}
         style={{
           backgroundImage:
-            'radial-gradient(circle at 50% 42%, rgba(229, 9, 20, 0.22), rgba(13, 13, 15, 0.96) 72%), repeating-linear-gradient(45deg, rgba(229, 9, 20, 0.08) 0px, rgba(229, 9, 20, 0.08) 2px, transparent 2px, transparent 10px), repeating-linear-gradient(-45deg, rgba(229, 9, 20, 0.08) 0px, rgba(229, 9, 20, 0.08) 2px, transparent 2px, transparent 10px)',
+            'radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.28), rgba(10, 31, 24, 0.96) 74%), repeating-linear-gradient(45deg, rgba(52, 211, 153, 0.09) 0px, rgba(52, 211, 153, 0.09) 2px, transparent 2px, transparent 10px), repeating-linear-gradient(-45deg, rgba(52, 211, 153, 0.09) 0px, rgba(52, 211, 153, 0.09) 2px, transparent 2px, transparent 10px)',
         }}
       >
-        {/* Inner decorative border */}
-        <div className="absolute inset-1.5 rounded-lg border border-[#E50914]/30 pointer-events-none" />
+        {!isXs && (
+          <div className="absolute inset-1.5 rounded-lg border border-[#34D399]/25 pointer-events-none" />
+        )}
 
-        {/* Corner mini-suits */}
-        {!isSmall && (
+        {!isCompact && (
           <>
             <SuitIcon
               suit="spades"
-              className="w-3 h-3 text-[#E50914]/65 absolute top-2.5 left-2.5"
+              className="w-3 h-3 text-[#34D399]/70 absolute top-2.5 left-2.5"
             />
             <SuitIcon
               suit="hearts"
-              className="w-3 h-3 text-[#E50914]/65 absolute top-2.5 right-2.5"
+              className="w-3 h-3 text-[#34D399]/70 absolute top-2.5 right-2.5"
             />
             <SuitIcon
               suit="diamonds"
-              className="w-3 h-3 text-[#E50914]/65 absolute bottom-2.5 left-2.5"
+              className="w-3 h-3 text-[#34D399]/70 absolute bottom-2.5 left-2.5"
             />
             <SuitIcon
               suit="clubs"
-              className="w-3 h-3 text-[#E50914]/65 absolute bottom-2.5 right-2.5"
+              className="w-3 h-3 text-[#34D399]/70 absolute bottom-2.5 right-2.5"
             />
           </>
         )}
 
-        {/* Center medallion */}
         <div
-          className={`flex flex-col items-center justify-center rounded-full border border-[#E50914]/55 bg-[#0D0D0F]/90 shadow-[0_0_24px_rgba(229,9,20,0.3)] ${
-            isSmall ? 'w-11 h-11' : 'w-20 h-20'
+          className={`flex flex-col items-center justify-center rounded-full border border-[#34D399]/55 bg-[#081A14]/90 shadow-[0_0_22px_rgba(16,185,129,0.28)] ${
+            isXs ? 'w-7 h-7 sm:w-9 sm:h-9' : size === 'sm' ? 'w-10 h-10' : 'w-20 h-20'
           }`}
         >
-          <CrownGlyph className={`${isSmall ? 'w-5 h-5' : 'w-8 h-8'} text-[#E50914]`} />
-          {!isSmall && (
-            <span className="mt-1 text-[9px] font-extrabold tracking-[0.22em] text-white/80 uppercase">
-              PARTY
+          <CrownGlyph
+            className={`${isXs ? 'w-3.5 h-3.5 sm:w-4 sm:h-4' : size === 'sm' ? 'w-5 h-5' : 'w-8 h-8'} text-[#34D399]`}
+          />
+          {!isCompact && (
+            <span className="mt-1 text-[9px] font-extrabold tracking-[0.22em] text-emerald-100/85 uppercase">
+              CASINO
             </span>
           )}
         </div>
@@ -127,18 +149,24 @@ function CardFrontFace({
   highlight,
 }: {
   readonly card: Card | null;
-  readonly size: 'sm' | 'md' | 'lg';
-  readonly highlight: 'none' | 'crimson' | 'royal';
+  readonly size: PlayingCardSize;
+  readonly highlight: 'none' | 'accent' | 'crimson' | 'royal';
 }) {
+  const isXs = size === 'xs';
+  const isCompact = size === 'xs' || size === 'sm';
+
   if (!card) {
     return (
-      <div className="card-face card-face-front rounded-2xl bg-[#FAF9F6] border border-white/20" />
+      <div
+        className={`card-face card-face-front bg-[#FAF9F6] border border-black/15 ${
+          isXs ? 'rounded-xl' : 'rounded-2xl'
+        }`}
+      />
     );
   }
 
   const isRed = card.color === 'red';
-  const colorClass = isRed ? 'text-[#E50914]' : 'text-[#121216]';
-  const isSmall = size === 'sm';
+  const colorClass = isRed ? 'text-[#DC2626]' : 'text-[#121216]';
   const isCourt = card.rank === 'J' || card.rank === 'Q' || card.rank === 'K';
   const isKing = card.rank === 'K';
   const isAce = card.rank === 'A';
@@ -150,34 +178,50 @@ function CardFrontFace({
     highlight === 'royal'
       ? 'ring-2 ring-[#F5B731] animate-king-glow'
       : highlight === 'crimson'
-        ? 'ring-2 ring-[#E50914]/80 shadow-[0_0_32px_rgba(229,9,20,0.35)]'
-        : 'shadow-[var(--card-shadow)]';
+        ? 'ring-2 ring-[#DC2626]/85 shadow-[0_0_28px_rgba(220,38,38,0.30)]'
+        : highlight === 'accent'
+          ? 'ring-2 ring-[var(--accent)] shadow-[0_0_26px_rgba(5,150,105,0.32)]'
+          : 'shadow-[var(--card-shadow)]';
 
   return (
     <div
-      className={`card-face card-face-front rounded-2xl overflow-hidden bg-[#FAF9F6] border border-black/15 ${colorClass} ${ringClass} select-none`}
+      className={`card-face card-face-front overflow-hidden bg-[#FAF9F6] border border-black/15 ${
+        isXs ? 'rounded-xl' : 'rounded-2xl'
+      } ${colorClass} ${ringClass} select-none`}
     >
-      {/* Subtle glossy top sheen */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/75 via-transparent to-black/[0.04] pointer-events-none" />
 
-      {/* Inner frame */}
       <div
         className={`relative w-full h-full flex flex-col justify-between ${
-          isSmall ? 'p-2' : 'p-3.5'
+          isXs ? 'p-1 sm:p-1.5' : size === 'sm' ? 'p-2' : 'p-3.5'
         }`}
       >
         {/* Top-left rank & suit */}
         <div className="flex flex-col items-center self-start leading-none">
           <span
             className={`font-black tracking-tighter ${
-              isSmall ? 'text-base' : size === 'md' ? 'text-2xl' : 'text-[28px]'
+              isXs
+                ? 'text-[11px] sm:text-sm'
+                : size === 'sm'
+                  ? 'text-base'
+                  : size === 'md'
+                    ? 'text-2xl'
+                    : 'text-[28px]'
             }`}
           >
             {card.rank}
           </span>
           <SuitIcon
             suit={card.suit}
-            className={isSmall ? 'w-3 h-3 mt-0.5' : size === 'md' ? 'w-4 h-4 mt-0.5' : 'w-5 h-5 mt-0.5'}
+            className={
+              isXs
+                ? 'w-2.5 h-2.5 sm:w-3 sm:h-3 mt-0.5'
+                : size === 'sm'
+                  ? 'w-3 h-3 mt-0.5'
+                  : size === 'md'
+                    ? 'w-4 h-4 mt-0.5'
+                    : 'w-5 h-5 mt-0.5'
+            }
           />
         </div>
 
@@ -189,22 +233,42 @@ function CardFrontFace({
                 isKing
                   ? 'border-[#F5B731]/70 bg-gradient-to-b from-[#F5B731]/15 to-transparent'
                   : isRed
-                    ? 'border-[#E50914]/25 bg-[#E50914]/[0.04]'
+                    ? 'border-[#DC2626]/25 bg-[#DC2626]/[0.04]'
                     : 'border-black/15 bg-black/[0.03]'
-              } ${isSmall ? 'px-2.5 py-2' : size === 'md' ? 'px-4 py-3' : 'px-6 py-5'}`}
+              } ${
+                isXs
+                  ? 'px-1 py-1 sm:px-2 sm:py-1.5'
+                  : size === 'sm'
+                    ? 'px-2 py-1.5'
+                    : size === 'md'
+                      ? 'px-4 py-3'
+                      : 'px-6 py-5'
+              }`}
             >
               <CrownGlyph
                 className={`${
-                  isSmall ? 'w-4 h-4' : size === 'md' ? 'w-6 h-6' : 'w-8 h-8'
+                  isXs
+                    ? 'w-3 h-3 sm:w-3.5 sm:h-3.5'
+                    : size === 'sm'
+                      ? 'w-4 h-4'
+                      : size === 'md'
+                        ? 'w-6 h-6'
+                        : 'w-8 h-8'
                 } ${isKing ? 'text-[#D99100]' : 'opacity-80'}`}
               />
               <SuitIcon
                 suit={card.suit}
                 className={
-                  isSmall ? 'w-6 h-6 mt-0.5' : size === 'md' ? 'w-10 h-10 mt-1' : 'w-14 h-14 mt-1.5'
+                  isXs
+                    ? 'w-4 h-4 sm:w-5 sm:h-5 mt-0.5'
+                    : size === 'sm'
+                      ? 'w-6 h-6 mt-0.5'
+                      : size === 'md'
+                        ? 'w-10 h-10 mt-1'
+                        : 'w-14 h-14 mt-1.5'
                 }
               />
-              {!isSmall && (
+              {!isCompact && (
                 <span className="mt-1.5 text-[10px] font-black tracking-[0.22em] opacity-75">
                   {courtSubtitle}
                 </span>
@@ -212,23 +276,41 @@ function CardFrontFace({
             </div>
           ) : isAce ? (
             <div className="relative flex items-center justify-center">
-              <div
-                className={`absolute rounded-full border ${
-                  isRed ? 'border-[#E50914]/20' : 'border-black/10'
-                } ${isSmall ? 'w-12 h-12' : size === 'md' ? 'w-20 h-20' : 'w-28 h-28'}`}
-              />
+              {!isXs && (
+                <div
+                  className={`absolute rounded-full border ${
+                    isRed ? 'border-[#DC2626]/20' : 'border-black/10'
+                  } ${size === 'sm' ? 'w-11 h-11' : size === 'md' ? 'w-20 h-20' : 'w-28 h-28'}`}
+                />
+              )}
               <SuitIcon
                 suit={card.suit}
-                className={isSmall ? 'w-9 h-9' : size === 'md' ? 'w-14 h-14' : 'w-20 h-20'}
+                className={
+                  isXs
+                    ? 'w-5 h-5 sm:w-7 sm:h-7'
+                    : size === 'sm'
+                      ? 'w-8 h-8'
+                      : size === 'md'
+                        ? 'w-14 h-14'
+                        : 'w-20 h-20'
+                }
               />
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center">
               <SuitIcon
                 suit={card.suit}
-                className={isSmall ? 'w-8 h-8' : size === 'md' ? 'w-12 h-12' : 'w-16 h-16'}
+                className={
+                  isXs
+                    ? 'w-5 h-5 sm:w-6 sm:h-6'
+                    : size === 'sm'
+                      ? 'w-7 h-7'
+                      : size === 'md'
+                        ? 'w-12 h-12'
+                        : 'w-16 h-16'
+                }
               />
-              {!isSmall && (
+              {!isCompact && (
                 <span className="mt-1 text-xs font-extrabold tracking-widest opacity-30">
                   {card.rank}
                 </span>
@@ -241,14 +323,28 @@ function CardFrontFace({
         <div className="flex flex-col items-center self-end leading-none rotate-180">
           <span
             className={`font-black tracking-tighter ${
-              isSmall ? 'text-base' : size === 'md' ? 'text-2xl' : 'text-[28px]'
+              isXs
+                ? 'text-[11px] sm:text-sm'
+                : size === 'sm'
+                  ? 'text-base'
+                  : size === 'md'
+                    ? 'text-2xl'
+                    : 'text-[28px]'
             }`}
           >
             {card.rank}
           </span>
           <SuitIcon
             suit={card.suit}
-            className={isSmall ? 'w-3 h-3 mt-0.5' : size === 'md' ? 'w-4 h-4 mt-0.5' : 'w-5 h-5 mt-0.5'}
+            className={
+              isXs
+                ? 'w-2.5 h-2.5 sm:w-3 sm:h-3 mt-0.5'
+                : size === 'sm'
+                  ? 'w-3 h-3 mt-0.5'
+                  : size === 'md'
+                    ? 'w-4 h-4 mt-0.5'
+                    : 'w-5 h-5 mt-0.5'
+            }
           />
         </div>
       </div>
@@ -270,31 +366,30 @@ export function PlayingCard({
   const showStackLayers = showDeckStack && remainingCount > 1;
   const ariaLabel =
     isFlipped && card
-      ? `${formatCardLabel(card)}. Toca para sacar la siguiente carta`
+      ? `${formatCardLabel(card)}. Toca para continuar`
       : 'Carta boca abajo. Toca para voltear carta';
 
   const content = (
     <div className={`relative aspect-[2.5/3.5] ${SIZE_CLASSES[size]} ${className}`}>
-      {/* Subtle physical deck stack cards underneath */}
       {showStackLayers && (
         <>
           {remainingCount > 10 && (
             <div
               aria-hidden="true"
-              className="absolute inset-0 rounded-2xl bg-[#121216] border border-white/10 translate-y-2.5 translate-x-1.5 scale-[0.96] opacity-60 pointer-events-none"
+              className="absolute inset-0 rounded-2xl bg-[#0A1F18] border border-[#34D399]/15 translate-y-2.5 translate-x-1.5 scale-[0.96] opacity-65 pointer-events-none"
             />
           )}
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-2xl bg-[#16161A] border border-white/15 translate-y-1.5 translate-x-0.5 scale-[0.98] opacity-85 pointer-events-none"
+            className="absolute inset-0 rounded-2xl bg-[#0E2920] border border-[#34D399]/25 translate-y-1.5 translate-x-0.5 scale-[0.98] opacity-85 pointer-events-none"
           />
         </>
       )}
 
       <div className="card-scene w-full h-full">
         <div className={`card-3d ${isFlipped ? 'is-flipped' : ''}`}>
-          <CardBackFace size={size} />
-          <CardFrontFace card={card} size={size} highlight={highlight} />
+          <CardBackFace size={size} highlight={!isFlipped ? highlight : 'none'} />
+          <CardFrontFace card={card} size={size} highlight={isFlipped ? highlight : 'none'} />
         </div>
       </div>
     </div>
@@ -310,7 +405,7 @@ export function PlayingCard({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className="group relative inline-flex items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-main)] transition-transform duration-150 active:scale-[0.97] disabled:pointer-events-none cursor-pointer"
+      className="group relative inline-flex items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-main)] transition-transform duration-150 active:scale-[0.97] disabled:pointer-events-none cursor-pointer"
     >
       {content}
     </button>

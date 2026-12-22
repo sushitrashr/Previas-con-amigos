@@ -80,10 +80,9 @@ export function PlayersModal({
       >
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--handle-color)] sm:hidden" />
 
-        {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] text-[#E50914]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] text-[var(--accent)]">
               <Users className="h-5 w-5" />
             </div>
             <div>
@@ -94,7 +93,7 @@ export function PlayersModal({
                 Jugadores ({list.length})
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Opcional: agrégalos para llevar turnos automáticos en todos los juegos.
+                Opcional: agrégalos para llevar turnos automáticos y manos en los 3 juegos.
               </p>
             </div>
           </div>
@@ -109,7 +108,6 @@ export function PlayersModal({
           </button>
         </div>
 
-        {/* Add player form */}
         <form onSubmit={handleSubmit} className="mt-5 flex gap-2">
           <input
             type="text"
@@ -121,21 +119,20 @@ export function PlayersModal({
             placeholder="Nombre (ej. Vale, Mateo...)"
             maxLength={24}
             disabled={isFull}
-            className="min-h-[50px] flex-1 rounded-2xl bg-[var(--bg-inset)] border border-[var(--border-strong)] px-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#E50914] focus:outline-none"
+            className="min-h-[50px] flex-1 rounded-2xl bg-[var(--bg-inset)] border border-[var(--border-strong)] px-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
           />
           <button
             type="submit"
             disabled={isFull}
             aria-label="Agregar jugador"
-            className="flex min-h-[50px] min-w-[54px] items-center justify-center rounded-2xl bg-[#E50914] text-white font-bold hover:bg-[#FF1A25] active:scale-95 disabled:opacity-40 transition cursor-pointer"
+            className="flex min-h-[50px] min-w-[54px] items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-contrast)] font-bold hover:bg-[var(--accent-hover)] active:scale-95 disabled:opacity-40 transition cursor-pointer"
           >
             <Plus className="h-6 w-6" />
           </button>
         </form>
 
-        {error && <p className="mt-2 text-xs font-medium text-[#E50914]">{error}</p>}
+        {error && <p className="mt-2 text-xs font-medium text-[var(--danger)]">{error}</p>}
 
-        {/* Player list */}
         <div className="mt-4 flex-1 overflow-y-auto pr-1">
           {list.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-inset-soft)] px-4 py-7 text-center">
@@ -178,7 +175,7 @@ export function PlayersModal({
                       type="button"
                       onClick={() => players.remove(player.id)}
                       aria-label={`Quitar a ${player.name}`}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--accent-soft-bg)] hover:text-[#E50914] active:scale-95 transition cursor-pointer"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--danger-soft-bg)] hover:text-[var(--danger)] active:scale-95 transition cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -189,7 +186,6 @@ export function PlayersModal({
           )}
         </div>
 
-        {/* Footer actions */}
         <div className="mt-4 flex flex-col gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
           {list.length >= 2 && (
             <div className="grid grid-cols-2 gap-2">
@@ -215,7 +211,8 @@ export function PlayersModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex min-h-[54px] w-full items-center justify-center rounded-2xl bg-[#E50914] px-5 text-base font-extrabold text-white shadow-[0_8px_24px_rgba(229,9,20,0.35)] hover:bg-[#FF1A25] active:scale-[0.98] transition cursor-pointer"
+            style={{ boxShadow: 'var(--accent-shadow)' }}
+            className="flex min-h-[54px] w-full items-center justify-center rounded-2xl bg-[var(--accent)] px-5 text-base font-extrabold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition cursor-pointer"
           >
             {ctaLabel}
           </button>
