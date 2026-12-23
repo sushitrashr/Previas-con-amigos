@@ -14,6 +14,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { GameIntroRules } from '../../components/GameIntroRules';
 import { PlayingCard, SuitIcon } from '../../components/PlayingCard';
 import { ThemeToggleButton } from '../../components/ThemeToggleButton';
 import { createShuffledDeck, DECK_SIZE, SUITS, SUIT_NAMES_ES } from '../../engine/deck';
@@ -75,6 +76,7 @@ export function RideTheBusGame({
   theme,
   onToggleTheme,
 }: GameViewProps) {
+  const [showIntro, setShowIntro] = useState(true);
   const [remainingDeck, setRemainingDeck] = useState<Card[]>(() => createShuffledDeck());
   const [phase, setPhase] = useState<Phase>('questions');
 
@@ -305,6 +307,74 @@ export function RideTheBusGame({
     summaries.length > 0
       ? [...summaries].sort((a, b) => b.drinksTaken - a.drinksTaken || a.hits - b.hits)[0]
       : null;
+
+  if (showIntro) {
+    return (
+      <GameIntroRules
+        title="Ride the Bus"
+        subtitle="Súbete al Bus · Supera 4 preguntas o afronta las 5 paradas finales."
+        icon={<Bus className="h-6 w-6" />}
+        playersLabel="2–10 jugadores"
+        durationLabel="10–20 min"
+        playerCount={players.state.players.length}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        onBack={onBack}
+        onOpenPlayers={onOpenPlayers}
+        onOpenShare={onOpenShare}
+        onStart={() => setShowIntro(false)}
+        startLabel="¡Empezar Ride the Bus!"
+        steps={[
+          {
+            badge: 'Fase 1',
+            title: 'Las 4 Preguntas',
+            description:
+              'Cada jugador intenta adivinar 4 cartas seguidas. Cada acierto reparte tragos y cada fallo te hace tomar.',
+          },
+          {
+            badge: 'Regla clave',
+            title: 'As = 14 · Empate pierde',
+            description:
+              'El As es la carta más alta (14). Si sale el mismo número en Mayor/Menor o en el borde del rango, pierdes.',
+          },
+          {
+            badge: 'Fase 2',
+            title: '¡Subirse al Bus!',
+            description:
+              'Quien acumule más tragos debe pasar 5 paradas seguidas de Mayor/Menor. Si falla, toma por cada parada y vuelve al inicio.',
+          },
+        ]}
+        extraContent={
+          <section className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 shadow-[var(--surface-shadow)]">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+              Orden de las 4 rondas
+            </h3>
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {[
+                { num: '1', name: 'Rojo o Negro', detail: 'Acierta: repartes 1 · Falla: tomas 1' },
+                { num: '2', name: 'Mayor o Menor', detail: 'Contra tu 1ª carta · Empate pierde' },
+                { num: '3', name: 'Dentro o Fuera', detail: 'Entre tus 2 cartas · Acierta: repartes 2' },
+                { num: '4', name: 'Adivina el Palo', detail: 'Acierta: repartes 4 · Falla: tomas 2' },
+              ].map((round) => (
+                <div
+                  key={round.num}
+                  className="flex items-start gap-2.5 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-subtle)] p-3"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft-bg)] text-xs font-black text-[var(--accent-soft-text)]">
+                    {round.num}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-black text-[var(--text-primary)]">{round.name}</p>
+                    <p className="text-[11px] text-[var(--text-secondary)]">{round.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        }
+      />
+    );
+  }
 
   return (
     <div className="flex min-h-[100dvh] w-full flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">

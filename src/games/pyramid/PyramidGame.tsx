@@ -15,6 +15,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { GameIntroRules } from '../../components/GameIntroRules';
 import { PlayingCard } from '../../components/PlayingCard';
 import { ThemeToggleButton } from '../../components/ThemeToggleButton';
 import type { GameViewProps } from '../types';
@@ -48,6 +49,7 @@ export function PyramidGame({
   theme,
   onToggleTheme,
 }: GameViewProps) {
+  const [showIntro, setShowIntro] = useState(true);
   const [game, setGame] = useState<PyramidGameState>(() =>
     createPyramidGame(players.state.players)
   );
@@ -133,6 +135,84 @@ export function PyramidGame({
     });
     vibrate(toldTruth ? [35, 30, 35] : [90, 50, 130]);
   };
+
+  if (showIntro) {
+    return (
+      <GameIntroRules
+        title="Pyramid"
+        subtitle="La Pirámide · Niveles multiplicadores, cartas secretas y faroles."
+        icon={<Triangle className="h-6 w-6" />}
+        playersLabel="2–10 jugadores"
+        durationLabel="15–25 min"
+        playerCount={players.state.players.length}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        onBack={onBack}
+        onOpenPlayers={onOpenPlayers}
+        onOpenShare={onOpenShare}
+        onStart={() => {
+          setGame(createPyramidGame(players.state.players));
+          setLastRevealedIndex(null);
+          setBluffVerdict(null);
+          setShowIntro(false);
+        }}
+        startLabel="¡Armar la Pirámide!"
+        steps={[
+          {
+            badge: 'Paso 1',
+            title: 'Cartas secretas',
+            description:
+              'Si agregan jugadores, cada uno recibe sus cartas ocultas para espiar en privado (o jueguen en modo libre).',
+          },
+          {
+            badge: 'Paso 2',
+            title: 'Voltea de abajo arriba',
+            description:
+              'Se descubren 5 filas desde la base (x1 trago) hasta la cima (x5 tragos o Fondo).',
+          },
+          {
+            badge: 'Paso 3',
+            title: 'Miente o duda (x2)',
+            description:
+              'Si coincide tu carta —o si quieres mentir— manda tragos. Si alguien duda, ¡quien pierda toma el doble!',
+          },
+        ]}
+        extraContent={
+          <section className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 shadow-[var(--surface-shadow)]">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+              Valor de cada nivel de la pirámide
+            </h3>
+            <div className="mt-3 grid grid-cols-5 gap-1.5 sm:gap-2 text-center">
+              {[
+                { level: 'Nivel 1', cards: '5 cartas', drinks: '1 trago' },
+                { level: 'Nivel 2', cards: '4 cartas', drinks: '2 tragos' },
+                { level: 'Nivel 3', cards: '3 cartas', drinks: '3 tragos' },
+                { level: 'Nivel 4', cards: '2 cartas', drinks: '4 tragos' },
+                { level: 'Cima', cards: '1 carta', drinks: '5 / Fondo' },
+              ].map((row, idx) => (
+                <div
+                  key={row.level}
+                  className={`rounded-xl border px-1.5 py-2.5 ${
+                    idx === 4
+                      ? 'bg-[var(--gold-bg)] border-[var(--gold-border)]'
+                      : 'bg-[var(--bg-inset)] border-[var(--border-subtle)]'
+                  }`}
+                >
+                  <p className="text-[10px] font-extrabold uppercase text-[var(--text-secondary)]">
+                    {row.level}
+                  </p>
+                  <p className="mt-0.5 text-xs font-black text-[var(--text-primary)]">
+                    {row.drinks}
+                  </p>
+                  <p className="text-[10px] text-[var(--text-muted)]">{row.cards}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        }
+      />
+    );
+  }
 
   return (
     <div className="flex min-h-[100dvh] w-full flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">

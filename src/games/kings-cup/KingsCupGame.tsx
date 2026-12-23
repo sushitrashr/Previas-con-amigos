@@ -17,10 +17,11 @@ import {
   drawFromDeckState,
 } from '../../engine/deck';
 import type { Card, DeckState } from '../../engine/deck';
+import { GameIntroRules } from '../../components/GameIntroRules';
 import { PlayingCard } from '../../components/PlayingCard';
 import { ThemeToggleButton } from '../../components/ThemeToggleButton';
 import type { GameViewProps } from '../types';
-import { getKingSpecificText, KINGS_CUP_RULES } from './rules';
+import { getKingSpecificText, KINGS_CUP_RULES, ORDERED_RANKS } from './rules';
 import { RulesSheet } from './RulesSheet';
 import type { CustomRuleItem } from './RulesSheet';
 
@@ -44,6 +45,7 @@ export function KingsCupGame({
   theme,
   onToggleTheme,
 }: GameViewProps) {
+  const [showIntro, setShowIntro] = useState(true);
   const [deckState, setDeckState] = useState<DeckState>(() => createDeckState());
   const [currentCard, setCurrentCard] = useState<Card | null>(null);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -176,6 +178,77 @@ export function KingsCupGame({
   const kingDetails = currentCard?.rank === 'K' ? getKingSpecificText(kingsDrawn) : null;
   const upcomingPlayer = players.currentPlayer;
   const hasPlayers = players.state.players.length > 0;
+
+  if (showIntro) {
+    return (
+      <GameIntroRules
+        title="King's Cup"
+        subtitle="La Copa del Rey · Cada carta dispara una regla y el 4º Rey toma la copa."
+        icon={<Crown className="h-6 w-6" />}
+        playersLabel="2–20 jugadores"
+        durationLabel="15–30 min"
+        playerCount={players.state.players.length}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        onBack={onBack}
+        onOpenPlayers={onOpenPlayers}
+        onOpenShare={onOpenShare}
+        onStart={() => setShowIntro(false)}
+        startLabel="¡Empezar King's Cup!"
+        steps={[
+          {
+            badge: 'Paso 1',
+            title: 'Copa vacía en el centro',
+            description:
+              'Coloquen un vaso grande vacío en el medio de la mesa y tengan sus bebidas listas.',
+          },
+          {
+            badge: 'Paso 2',
+            title: 'Saca una carta por turno',
+            description:
+              'Cada carta activa una regla distinta (Cascada, Suelo, Cielo, Rima, Crea una regla...).',
+          },
+          {
+            badge: 'Paso 3',
+            title: 'Cuidado con los 4 Reyes',
+            description:
+              'Los 3 primeros Reyes sirven en la copa central. ¡Quien saque el 4º Rey se la toma completa!',
+          },
+        ]}
+        extraContent={
+          <section className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 shadow-[var(--surface-shadow)]">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+              Resumen rápido de cartas (A–K)
+            </h3>
+            <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {ORDERED_RANKS.map((rank) => {
+                const rule = KINGS_CUP_RULES[rank];
+                return (
+                  <div
+                    key={rank}
+                    className="flex items-center gap-2 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-subtle)] px-2.5 py-2"
+                  >
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black ${
+                        rank === 'K'
+                          ? 'bg-[var(--gold-bg)] text-[var(--gold-text)] border border-[var(--gold-border)]'
+                          : 'bg-[var(--accent-soft-bg)] text-[var(--accent-soft-text)]'
+                      }`}
+                    >
+                      {rank}
+                    </span>
+                    <span className="truncate text-xs font-bold text-[var(--text-primary)]">
+                      {rule.title}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        }
+      />
+    );
+  }
 
   return (
     <div className="flex min-h-[100dvh] w-full flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">

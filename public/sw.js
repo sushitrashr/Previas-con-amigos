@@ -1,4 +1,4 @@
-const CACHE_NAME = 'card-party-hub-v3';
+const CACHE_NAME = 'card-party-hub-v4';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
