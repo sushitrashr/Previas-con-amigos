@@ -3,6 +3,7 @@ import {
   Bus,
   ChevronRight,
   Crown,
+  Dices,
   Play,
   QrCode,
   Sparkles,
@@ -31,6 +32,8 @@ function GameBadgeIcon({ gameId }: { readonly gameId: GameId }) {
       return <Bus className="h-6 w-6" />;
     case 'pyramid':
       return <Triangle className="h-6 w-6" />;
+    case 'pass-the-pigs':
+      return <Dices className="h-6 w-6" />;
   }
 }
 
@@ -94,7 +97,7 @@ export function App() {
                   Card Party Hub
                 </p>
                 <p className="text-[11px] font-semibold text-[var(--text-secondary)]">
-                  Previas con amigos · 3 juegos clásicos
+                  Previas con amigos · 4 juegos clásicos
                 </p>
               </div>
             </div>
@@ -141,7 +144,7 @@ export function App() {
                 <div className="max-w-xl">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft-bg)] border border-[var(--accent-soft-border)] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-soft-text)]">
                     <Sparkles className="h-3 w-3" />
-                    Baraja de 52 cartas · Sin descargas
+                    Cartas y suerte · Sin descargas
                   </span>
                   <h1 className="mt-1.5 text-xl md:text-3xl font-black tracking-tight text-[var(--text-primary)] leading-tight">
                     Elige el juego y que arranque la mesa
@@ -198,7 +201,7 @@ export function App() {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4">
                 {GAME_REGISTRY.map((game) => (
                   <button
                     key={game.id}

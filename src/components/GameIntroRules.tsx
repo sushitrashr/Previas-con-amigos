@@ -15,6 +15,7 @@ export interface GameIntroRulesProps {
   readonly icon: ReactNode;
   readonly playersLabel: string;
   readonly durationLabel: string;
+  readonly equipmentLabel?: string;
   readonly steps: readonly IntroRuleStep[];
   readonly extraContent?: ReactNode;
   readonly startLabel?: string;
@@ -33,6 +34,7 @@ export function GameIntroRules({
   icon,
   playersLabel,
   durationLabel,
+  equipmentLabel = 'Baraja de 52 cartas',
   steps,
   extraContent,
   startLabel = '¡Empezar a jugar!',
@@ -125,7 +127,7 @@ export function GameIntroRules({
                   {durationLabel}
                 </span>
                 <span className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-2 py-0.5">
-                  Baraja de 52 cartas
+                  {equipmentLabel}
                 </span>
               </div>
             </div>

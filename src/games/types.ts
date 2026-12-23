@@ -1,7 +1,7 @@
 import type { PlayersController } from '../engine/players';
 import type { Theme } from '../engine/theme';
 
-export type GameId = 'kings-cup' | 'ride-the-bus' | 'pyramid';
+export type GameId = 'kings-cup' | 'ride-the-bus' | 'pyramid' | 'pass-the-pigs';
 
 export type GameStatus = 'ready' | 'coming-soon';
 

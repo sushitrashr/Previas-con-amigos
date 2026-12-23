@@ -35,6 +35,11 @@ Web App / PWA **100% gratis y sin instalar nada** pensada para jugar juegos clá
 - **Manos secretas privadas:** si agregan jugadores, el motor reparte cartas ocultas a cada uno (sin repetir ninguna de la pirámide) con pantalla de privacidad para espiar sin que nadie mire.
 - **Verificador de faroles (¿Verdad o Mentira?):** cuando alguien duda de una jugada, comprueba al instante si el jugador realmente tenía ese número; quien pierda la apuesta toma el **doble**.
 
+### 4. Pass the Pigs (Modo Previa)
+- Clásico de **tienta tu suerte** con **2 chanchitos SVG animados** y probabilidades reales del juego físico.
+- Meta seleccionable antes de empezar (**50 pts** previa rápida o **100 pts** clásica) + guía visual ilustrada de todas las poses (*Sider*, *Patas arriba*, *Parado*, *De hocico*, *De oreja*, *Dobles*, *Pig Out*, *Oinker* y *Montaditos*).
+- Cada tirada buena suma puntos en juego y reparte tragos; si te ambicionas y cae **Pig Out** pierdes el turno y tomas, o si chocan en **Oinker** vuelves a 0 puntos y tomas 3 tragos.
+
 ---
 
 ## Arquitectura
@@ -54,7 +59,8 @@ src/
 │   ├── registry.ts      # Catálogo modular de juegos
 │   ├── kings-cup/       # King's Cup completo
 │   ├── ride-the-bus/    # Ride the Bus completo + lógica y tests
-│   └── pyramid/         # Pyramid completo + lógica y tests
+│   ├── pyramid/         # Pyramid completo + lógica y tests
+│   └── pass-the-pigs/   # Pass the Pigs completo + ilustraciones SVG y tests
 └── App.tsx              # Hub responsive selector de juegos
 ```
 

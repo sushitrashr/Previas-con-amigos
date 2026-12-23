@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { KINGS_CUP_META, KingsCupGame } from './kings-cup';
+import { PASS_THE_PIGS_META, PassThePigsGame } from './pass-the-pigs';
 import { PYRAMID_META, PyramidGame } from './pyramid';
 import { RIDE_THE_BUS_META, RideTheBusGame } from './ride-the-bus';
 import type { GameDefinition, GameId, GameViewProps } from './types';
@@ -9,7 +10,7 @@ export interface RegisteredGame extends GameDefinition {
 }
 
 /**
- * Modular game catalog powered by the shared 52-card deck & player turn engine.
+ * Modular party games catalog sharing the player turn controller and responsive UI shell.
  */
 export const GAME_REGISTRY: readonly RegisteredGame[] = [
   {
@@ -23,6 +24,10 @@ export const GAME_REGISTRY: readonly RegisteredGame[] = [
   {
     ...PYRAMID_META,
     Component: PyramidGame,
+  },
+  {
+    ...PASS_THE_PIGS_META,
+    Component: PassThePigsGame,
   },
 ] as const;
 
